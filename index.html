@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrea | Full-Stack Web Developer</title>
+  <meta name="description" content="I build systems — not just websites. Custom web apps, Shopify stores, dashboards, and business sites built for performance.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            dark: '#1e293b',
+            slate: '#334155',
+            accent: '#38bdf8',
+            accentDark: '#0ea5e9',
+            muted: '#94a3b8',
+            light: '#e2e8f0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.1);
+    }
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+
+<body class="bg-navy text-light antialiased">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-navy/80 border-b border-slate/30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-bold text-white tracking-tight">Andrea</a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-sm text-muted hover:text-white transition-colors">Services</a>
+        <a href="#packages" class="text-sm text-muted hover:text-white transition-colors">Packages</a>
+        <a href="#portfolio" class="text-sm text-muted hover:text-white transition-colors">Portfolio</a>
+        <a href="#about" class="text-sm text-muted hover:text-white transition-colors">About</a>
+        <a href="#contact" class="text-sm font-medium text-navy bg-accent hover:bg-accentDark px-5 py-2 rounded-lg transition-colors">Get in Touch</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-toggle" class="md:hidden text-muted hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate/30 bg-navy/95 nav-blur">
+      <div class="px-6 py-4 flex flex-col gap-4">
+        <a href="#services" class="text-sm text-muted hover:text-white transition-colors mobile-link">Services</a>
+        <a href="#packages" class="text-sm text-muted hover:text-white transition-colors mobile-link">Packages</a>
+        <a href="#portfolio" class="text-sm text-muted hover:text-white transition-colors mobile-link">Portfolio</a>
+        <a href="#about" class="text-sm text-muted hover:text-white transition-colors mobile-link">About</a>
+        <a href="#contact" class="text-sm font-medium text-navy bg-accent hover:bg-accentDark px-5 py-2 rounded-lg transition-colors text-center mobile-link">Get in Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-32">
+      <p class="text-accent font-medium text-sm tracking-wider uppercase mb-4">Full-Stack Web Developer</p>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-800 text-white leading-tight mb-6">
+        I build systems —<br>
+        <span class="gradient-text">not just websites.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-muted max-w-2xl mb-10 leading-relaxed">
+        Web apps, Shopify stores, dashboards, and business sites built for performance. Clean code. Business thinking. Organized delivery.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#contact" class="inline-flex items-center justify-center text-navy bg-accent hover:bg-accentDark font-semibold px-8 py-4 rounded-lg transition-colors text-base">
+          Start a Project
+        </a>
+        <a href="#portfolio" class="inline-flex items-center justify-center text-white border border-slate hover:border-muted font-medium px-8 py-4 rounded-lg transition-colors text-base">
+          View My Work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">What I Build</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Services</h2>
+      <p class="text-muted text-lg max-w-2xl mb-16">Every project is built with your business goals in mind — not just checked off a feature list.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Service 1 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Custom Web Apps</h3>
+          <p class="text-muted leading-relaxed">Client portals, admin dashboards, and internal tools built around your actual business workflow. Not a template — a system.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Shopify Stores</h3>
+          <p class="text-muted leading-relaxed">Store setup, redesign, and conversion optimization. Built to sell — not just display products. Mobile-first and revenue-focused.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Business Websites</h3>
+          <p class="text-muted leading-relaxed">Clean, professional, and fast. Designed to build credibility and drive visitors toward taking action. Responsive on every device.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Analytics Dashboards</h3>
+          <p class="text-muted leading-relaxed">KPI dashboards and data visualization tools that replace spreadsheets with real-time, visual business intelligence you can act on.</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Content Systems</h3>
+          <p class="text-muted leading-relaxed">Content planning dashboards and workflow tools that replace scattered spreadsheets. Track every piece from idea to published.</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8">
+          <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Landing Pages</h3>
+          <p class="text-muted leading-relaxed">High-conversion landing pages engineered around a single goal. Persuasive structure, fast load time, and analytics-ready.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PACKAGES ========== -->
+  <section id="packages" class="py-24 md:py-32 bg-dark/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">Project Packages</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Packages</h2>
+      <p class="text-muted text-lg max-w-2xl mb-16">Fixed-scope packages with clear deliverables, timelines, and pricing. No guesswork.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Package 1 -->
+        <div class="card-hover bg-navy border border-slate/30 rounded-xl p-8 flex flex-col">
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $1,500</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Premium Business Website</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">5 custom pages, responsive design, SEO foundation, contact forms, and speed optimization. Built to convert visitors into inquiries.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Up to 5 custom pages</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Mobile-responsive design</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> SEO setup and speed optimization</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Contact form integration</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Post-launch support</li>
+          </ul>
+          <p class="text-xs text-muted">2-3 week delivery</p>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="card-hover bg-navy border border-slate/30 rounded-xl p-8 flex flex-col">
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $2,000</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Shopify Store Setup</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">Full store setup or redesign with product uploads, collection architecture, app integrations, and conversion-focused product pages.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Theme customization and branding</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Up to 25 products uploaded</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Product page optimization</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> App integrations (reviews, email, upsell)</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Payment and shipping config</li>
+          </ul>
+          <p class="text-xs text-muted">2-4 week delivery</p>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="card-hover bg-navy border border-slate/30 rounded-xl p-8 flex flex-col">
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $1,000</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Landing Page</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">High-conversion landing page with persuasive structure, form integration, analytics tracking, and speed optimization.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Custom conversion-focused design</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Mobile-first responsive layout</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Form or CTA integration</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Analytics and pixel setup</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Speed optimization</li>
+          </ul>
+          <p class="text-xs text-muted">1-2 week delivery</p>
+        </div>
+
+        <!-- Package 4 -->
+        <div class="card-hover bg-navy border border-accent/30 rounded-xl p-8 flex flex-col relative">
+          <div class="absolute -top-3 left-8 bg-accent text-navy text-xs font-bold px-3 py-1 rounded-full">POPULAR</div>
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $3,000</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Custom Web App / Portal</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">MVP web application or client portal with authentication, role-based access, dashboard UI, and deployment to production.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> User authentication and roles</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Up to 5 core features</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Dashboard interface</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Database and API setup</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Production deployment and docs</li>
+          </ul>
+          <p class="text-xs text-muted">4-6 week delivery</p>
+        </div>
+
+        <!-- Package 5 -->
+        <div class="card-hover bg-navy border border-slate/30 rounded-xl p-8 flex flex-col">
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $2,000</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Analytics Dashboard</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">Business KPI dashboard with data visualization, source integration, filtering, and role-based access. Replace spreadsheets with clarity.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Up to 8 dashboard widgets</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Data source integration</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Filters and date-range controls</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Role-based access</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Documentation and walkthrough</li>
+          </ul>
+          <p class="text-xs text-muted">2-4 week delivery</p>
+        </div>
+
+        <!-- Package 6 -->
+        <div class="card-hover bg-navy border border-slate/30 rounded-xl p-8 flex flex-col">
+          <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">From $1,500</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Content Planning System</h3>
+          <p class="text-muted text-sm mb-6 leading-relaxed">Content workflow dashboard with calendar, pipeline board, platform tagging, team assignments, and deadline tracking.</p>
+          <ul class="text-muted text-sm space-y-2 mb-8 flex-grow">
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Calendar and board views</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Pipeline stages and status tracking</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Platform tagging</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Team assignments and notes</li>
+            <li class="flex items-start gap-2"><span class="text-accent mt-0.5">&#10003;</span> Deadline reminders</li>
+          </ul>
+          <p class="text-xs text-muted">2-3 week delivery</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PORTFOLIO ========== -->
+  <section id="portfolio" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">Selected Work</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Portfolio</h2>
+      <p class="text-muted text-lg max-w-2xl mb-16">Real projects. Real problems solved. Here is a look at what I build.</p>
+
+      <div class="space-y-12">
+
+        <!-- Project 1 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8 md:p-10">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+            <div>
+              <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">E-Commerce</p>
+              <h3 class="text-2xl font-semibold text-white">Shopify Store Redesign + Conversion Optimization</h3>
+            </div>
+          </div>
+          <p class="text-muted leading-relaxed mb-6">Redesigned a Shopify store for a direct-to-consumer brand that had outgrown its original template. The existing site had cluttered navigation, inconsistent product pages, and poor mobile performance. I restructured the entire storefront — from collections and navigation down to individual product page layouts — with a focus on reducing friction and guiding visitors toward purchase. Integrated review displays, email capture, and upsell logic. Delivered a launch-ready store the client could manage independently.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Shopify</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Liquid</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Responsive Design</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Conversion Optimization</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">E-Commerce UX</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">App Integration</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8 md:p-10">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+            <div>
+              <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">Web Application</p>
+              <h3 class="text-2xl font-semibold text-white">Client Portal + Admin Dashboard</h3>
+            </div>
+          </div>
+          <p class="text-muted leading-relaxed mb-6">Built a custom client portal and admin dashboard for a service-based business that was managing all client communication and project tracking through email and spreadsheets. The portal gives clients a secure login where they can check project progress, download deliverables, and view updates in real time. The admin panel gives the internal team full control over client accounts, project stages, and file management. Designed with clean UI, mobile access, and a structure that scales as the business grows.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Full-Stack Development</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Authentication</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Role-Based Access</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Dashboard UI</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Database Design</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card-hover bg-dark border border-slate/30 rounded-xl p-8 md:p-10">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+            <div>
+              <p class="text-accent text-sm font-medium uppercase tracking-wider mb-2">Workflow System</p>
+              <h3 class="text-2xl font-semibold text-white">Content Planning Dashboard + Workflow System</h3>
+            </div>
+          </div>
+          <p class="text-muted leading-relaxed mb-6">Developed a content planning system for a marketing team that was managing everything across multiple spreadsheets, shared docs, and group messages. The tool gives the team a centralized calendar and pipeline board where every content piece is tracked from idea through publication. Each item carries platform tags, assigned owners, status indicators, and attached notes or drafts. The system replaced scattered workflows with a single view of what is live, what is in progress, and what is falling behind.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Web Application</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Dashboard Design</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Workflow Logic</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Database Structure</span>
+            <span class="text-xs bg-navy border border-slate/40 text-muted px-3 py-1 rounded-full">Responsive UI</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="py-24 md:py-32 bg-dark/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl">
+        <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">About Me</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Andrea</h2>
+
+        <div class="space-y-6 text-muted leading-relaxed">
+          <p>I am a full-stack web developer who builds systems — not just websites. If you need a web app, Shopify store, dashboard, or business site that actually works for your operations, that is exactly what I deliver.</p>
+
+          <p>I hold a <span class="text-white font-medium">BA in Interdisciplinary Studies from Arizona State University</span>, where I combined Business and Computer Information Systems. That background means I approach every project from both a technical and strategic perspective. I do not just ask "what do you want it to look like" — I ask "what do you need it to do for your business."</p>
+
+          <p>I work best with small businesses, startups, e-commerce brands, content creators, and organizations that need more than a template — they need a system that runs.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-navy border border-slate/30 rounded-xl p-6">
+            <h3 class="text-white font-semibold mb-3">What You Get</h3>
+            <ul class="text-muted text-sm space-y-2">
+              <li class="flex items-start gap-2"><span class="text-accent">&#10003;</span> Clean, organized code and design</li>
+              <li class="flex items-start gap-2"><span class="text-accent">&#10003;</span> Business-level thinking behind every decision</li>
+              <li class="flex items-start gap-2"><span class="text-accent">&#10003;</span> Consistent communication and reliable updates</li>
+              <li class="flex items-start gap-2"><span class="text-accent">&#10003;</span> A product that solves a real problem</li>
+            </ul>
+          </div>
+          <div class="bg-navy border border-slate/30 rounded-xl p-6">
+            <h3 class="text-white font-semibold mb-3">My Process</h3>
+            <ul class="text-muted text-sm space-y-2">
+              <li class="flex items-start gap-2"><span class="text-accent font-bold">1.</span> Scope together — expectations locked in</li>
+              <li class="flex items-start gap-2"><span class="text-accent font-bold">2.</span> Build in stages — progress, not surprises</li>
+              <li class="flex items-start gap-2"><span class="text-accent font-bold">3.</span> Deliver polished — tested and ready to launch</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMPLOYMENT ========== -->
+  <section id="experience" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">Background</p>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-16">Experience</h2>
+
+      <div class="space-y-8 max-w-3xl">
+
+        <!-- Role 1 -->
+        <div class="relative pl-8 border-l-2 border-slate/30">
+          <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent"></div>
+          <p class="text-accent text-sm font-medium mb-1">2023 — Present</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Freelance Web Developer | Self-Employed</h3>
+          <p class="text-muted leading-relaxed">Build and deliver web applications, Shopify stores, business websites, dashboards, and content systems for small businesses, startups, and e-commerce brands. Every project is scoped with clear milestones, built with clean code and organized structure, and delivered with documentation the client can actually use. Full project lifecycle — from requirements gathering and architecture to development, testing, deployment, and post-launch support.</p>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="relative pl-8 border-l-2 border-slate/30">
+          <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent/60"></div>
+          <p class="text-accent text-sm font-medium mb-1">2022 — Present</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Graphic Design + Brand Support | Freelance</h3>
+          <p class="text-muted leading-relaxed">Logo design, brand identity development, and visual asset creation for small businesses and early-stage companies. Deliver web-ready branding packages including logos, color systems, typography guides, and digital assets optimized for websites, social media, and print.</p>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="relative pl-8 border-l-2 border-slate/30">
+          <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent/30"></div>
+          <p class="text-accent text-sm font-medium mb-1">Previous Role</p>
+          <h3 class="text-xl font-semibold text-white mb-3">Operations + Management | AMC</h3>
+          <p class="text-muted leading-relaxed">Managed day-to-day operations including scheduling, team coordination, inventory oversight, and customer-facing problem resolution in a high-volume environment. Built the operational discipline and reliability that carries into every client project — deadlines are met, communication is clear, and nothing falls through the cracks.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="py-24 md:py-32 bg-dark/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-2xl mx-auto text-center mb-16">
+        <p class="text-accent font-medium text-sm tracking-wider uppercase mb-3">Start a Project</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Get in Touch</h2>
+        <p class="text-muted text-lg">Have a project in mind? Send me a brief overview and I will respond with a clear plan.</p>
+      </div>
+
+      <div class="max-w-xl mx-auto">
+        <form action="https://formspree.io/f/mnjbvgoe" method="POST" class="space-y-6">
+
+          <div>
+            <label for="name" class="block text-sm font-medium text-muted mb-2">Name</label>
+            <input type="text" id="name" name="name" required
+              class="w-full bg-navy border border-slate/40 rounded-lg px-4 py-3 text-white placeholder-slate focus:outline-none focus:border-accent transition-colors"
+              placeholder="Your name">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-muted mb-2">Email</label>
+            <input type="email" id="email" name="email" required
+              class="w-full bg-navy border border-slate/40 rounded-lg px-4 py-3 text-white placeholder-slate focus:outline-none focus:border-accent transition-colors"
+              placeholder="your@email.com">
+          </div>
+
+          <div>
+            <label for="project-type" class="block text-sm font-medium text-muted mb-2">Project Type</label>
+            <select id="project-type" name="project-type"
+              class="w-full bg-navy border border-slate/40 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
+              <option value="" class="text-slate">Select a project type</option>
+              <option value="Business Website">Business Website</option>
+              <option value="Shopify Store">Shopify Store</option>
+              <option value="Landing Page">Landing Page</option>
+              <option value="Web App / Portal">Web App / Portal</option>
+              <option value="Analytics Dashboard">Analytics Dashboard</option>
+              <option value="Content Planning System">Content Planning System</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-muted mb-2">Project Details</label>
+            <textarea id="message" name="message" rows="5" required
+              class="w-full bg-navy border border-slate/40 rounded-lg px-4 py-3 text-white placeholder-slate focus:outline-none focus:border-accent transition-colors resize-none"
+              placeholder="Tell me about your project — what you need, your timeline, and any details that would help me understand the scope."></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-accent hover:bg-accentDark text-navy font-semibold py-4 rounded-lg transition-colors text-base">
+            Send Message
+          </button>
+
+        </form>
+
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-muted">
+          <a href="mailto:andreawin08@gmail.com" class="hover:text-white transition-colors">andreawin08@gmail.com</a>
+          <span class="hidden sm:block text-slate">|</span>
+          <a href="https://www.upwork.com/freelancers/~01023765b1e58b3bcc" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Upwork Profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="border-t border-slate/20 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-muted">&copy; 2026 Andrea. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#services" class="text-xs text-muted hover:text-white transition-colors">Services</a>
+        <a href="#packages" class="text-xs text-muted hover:text-white transition-colors">Packages</a>
+        <a href="#portfolio" class="text-xs text-muted hover:text-white transition-colors">Portfolio</a>
+        <a href="#about" class="text-xs text-muted hover:text-white transition-colors">About</a>
+        <a href="#contact" class="text-xs text-muted hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.setAttribute('d', isOpen
+        ? 'M4 6h16M4 12h16M4 18h16'
+        : 'M6 18L18 6M6 6l12 12'
+      );
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      });
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('text-white');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('text-white');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
